@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Pokedex{% endblock %}
+
+{% block body %}
+<div class="bg-[#ef3e3e] min-h-screen px-6 py-2">
+        
+        <div class="p-4 flex justify-between items-center text-white">
+            <h1 class="text-2xl font-bold">Nombres de pokémon: {{ pokemons|length }}</h1>
+            
+            <a href="{{ path('app_pokedex_ajouter') }}" class="bg-[#41d36c] hover:bg-green-600 px-6 py-2 rounded-lg text-xl transition-colors font-medium">
+                Ajouter
+            </a>
+        </div>
+
+        <div class="flex flex-col p-4">
+            
+            {% for pokemon in pokemons %}
+                <div class="flex items-center p-4 bg-[#2a2a2a] text-white mb-5 shadow-lg rounded-sm">
+                    
+                    <div class="w-16 text-zinc-400 text-xl pl-4">
+                        {{ pokemon.id }}
+                    </div>
+
+                    <div class="flex-grow text-2xl font-light">
+                        {{ pokemon.name }}
+                    </div>
+
+                    <div class="pr-10">
+                    <img src="{{ pokemon.imageUrl matches '/^http/' ? pokemon.imageUrl : asset('uploads/' ~ (pokemon.imageUrl ?: 'default.png')) }}" 
+                     alt="{{ pokemon.name }}" 
+                     class="h-16 w-16 object-contain">
+                    </div>
+                    
+                </div>
+            {% else %}
+                <div class="text-white text-center p-10 italic opacity-70">
+                    aucun pokemon
+                </div>
+            {% endfor %}
+
+       </div>
+</div>
+{% endblock %}

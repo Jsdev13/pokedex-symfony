@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="bg-[#ef3e3e] min-h-screen p-6 text-white">
+    
+    <div class="flex justify-between items-center mb-10">
+        <h1 class="text-2xl">Nom du pokémon : </h1>
+        <a href="{{ path('app_pokedex') }}" class="bg-[#41d36c] px-6 py-2 rounded-lg text-white">
+            Accueil
+        </a>
+    </div>
+
+    <div class="max-w-md">
+        <form action="{{ path('app_pokedex_ajouter') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+         
+            <div>
+                <input type="text" name="nom" placeholder="Nom" 
+                       class="w-full p-4 rounded-xl bg-[#ffb88c] text-white placeholder-white/70 border-none outline-none">
+            </div>
+
+            <div class="flex items-center gap-4">
+                <span class="text-xl">Image :</span>
+                <input type="file" name="image-file" id="file-upload" class="hidden">
+                <label for="file-upload" class="bg-white text-black px-4 py-2 rounded cursor-pointer hover:bg-gray-200 transition-colors">
+                    parcourir
+                </label>
+            </div>
+
+            <button type="submit" class="bg-[#41d36c] px-8 py-2 rounded-lg text-xl block mt-4">
+                Ajouter
+            </button>
+
+        </form>
+    </div>
+</div>
+{% endblock %}
